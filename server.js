@@ -8,18 +8,10 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// ==============================
-// REQUEST DEBUGGING
-// ==============================
-
 app.use((req, res, next) => {
     console.log("REQUEST RECEIVED:", req.method, req.url);
     next();
 });
-
-// ==============================
-// DATABASE CONNECTION
-// ==============================
 
 const pool = new Pool({
     host: process.env.DB_HOST,
@@ -29,10 +21,6 @@ const pool = new Pool({
     password: process.env.DB_PASSWORD,
   ssl: { rejectUnauthorized: false } 
 });
-
-// ==============================
-// MIDDLEWARE
-// ==============================
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -51,10 +39,6 @@ app.use(session({
 
 app.use(express.static(__dirname));
 
-// ==============================
-// TEST DATABASE CONNECTION
-// ==============================
-
 pool.connect()
     .then(client => {
         console.log("Connected to PostgreSQL successfully!");
@@ -63,10 +47,6 @@ pool.connect()
     .catch(error => {
         console.error("Database connection error:", error);
     });
-
-// ==============================
-// ADMIN AUTHENTICATION MIDDLEWARE
-// ==============================
 
 function requireAdmin(req, res, next) {
     if (!req.session.adminId) {
@@ -77,12 +57,6 @@ function requireAdmin(req, res, next) {
 
     next();
 }
-
-// ==============================
-// AUTHENTICATION
-// ==============================
-
-// LOGIN
 
 console.log("LOGIN ROUTE REGISTERED!");
 
@@ -117,8 +91,6 @@ app.post("/api/auth/login", async (req, res) => {
         }
 
         const admin = result.rows[0];
-
-        // DEBUGGING PASSWORD
 
         console.log("ADMIN FOUND:", !!admin);
         console.log("PASSWORD MATCH:", password === admin.password);
@@ -166,15 +138,12 @@ app.post("/api/auth/login", async (req, res) => {
     }
 });
 
-// CHECK CURRENT ADMIN
 
 app.get("/api/auth/me", requireAdmin, (req, res) => {
     res.json({
         adminId: req.session.adminId,email: req.session.email
     });
 });
-
-// LOGOUT
 
 app.post("/api/auth/logout", (req, res) => {
 
@@ -196,12 +165,6 @@ app.post("/api/auth/logout", (req, res) => {
     });
 });
 
-// ==============================
-// DEPARTMENTS
-// ==============================
-
-// GET ALL DEPARTMENTS
-
 app.get("/api/departments", async (req, res) => {
     try {
         const result = await pool.query(
@@ -218,12 +181,6 @@ app.get("/api/departments", async (req, res) => {
         });
     }
 });
-
-// ==============================
-// ANNOUNCEMENTS
-// ==============================
-
-// GET ALL ANNOUNCEMENTS
 
 app.get("/api/announcements", async (req, res) => {
     try {
@@ -253,8 +210,6 @@ app.get("/api/announcements", async (req, res) => {
     }
 });
 
-// GET ANNOUNCEMENTS BY DEPARTMENT
-
 app.get("/api/departments/:code/announcements", async (req, res) => {
     try {
         const { code } = req.params;
@@ -282,8 +237,6 @@ app.get("/api/departments/:code/announcements", async (req, res) => {
         });
     }
 });
-
-// ADD ANNOUNCEMENT
 
 app.post("/api/announcements", requireAdmin, async (req, res) => {
     try {
@@ -317,8 +270,6 @@ app.post("/api/announcements", requireAdmin, async (req, res) => {
         });
     }
 });
-
-// UPDATE ANNOUNCEMENT
 
 app.put("/api/announcements/:id", requireAdmin, async (req, res) => {
     try {
@@ -358,8 +309,6 @@ app.put("/api/announcements/:id", requireAdmin, async (req, res) => {
     }
 });
 
-// DELETE ANNOUNCEMENT
-
 app.delete("/api/announcements/:id", requireAdmin, async (req, res) => {
     try {
         const { id } = req.params;
@@ -387,10 +336,6 @@ app.delete("/api/announcements/:id", requireAdmin, async (req, res) => {
         });
     }
 });
-
-// ==============================
-// START SERVER
-// ==============================
 
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
