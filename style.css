@@ -15,10 +15,6 @@ body {
     color: #26354a;
 }
 
-/* =========================
-   Header
-========================= */
-
 header {
     background-color: #102c4e;
     color: white;
@@ -45,10 +41,6 @@ header nav a {
 header nav a:hover {
     color: #e5bd72;
 }
-
-/* =========================
-   Welcome Section
-========================= */
 
 .hero {
     min-height: 390px;
@@ -92,10 +84,6 @@ header nav a:hover {
     border-radius: 6px;
     font-weight: bold;
 }
-
-/* =========================
-   Departments
-========================= */
 
 .departments {
     padding: 65px 8%;
@@ -163,10 +151,6 @@ header nav a:hover {
     color: #102c4e;
 }
 
-/* =========================
-   Footer
-========================= */
-
 footer {
     background-color: #102c4e;
     color: white;
@@ -174,10 +158,6 @@ footer {
     padding: 30px 15px;
     line-height: 2;
 }
-
-/* =========================
-   Department Announcement Page
-========================= */
 
 .department-page {
     min-height: 65vh;
@@ -226,10 +206,6 @@ footer {
     margin-top: 15px;
     font-size: 13px;
 }
-
-/* =========================
-   Admin Login
-========================= */
 
 .login-section {
     min-height: 85vh;
@@ -320,10 +296,6 @@ footer {
     font-size: 14px;
 }
 
-/* =========================
-   Responsive Design
-========================= */
-
 @media (max-width: 850px) {
     .cards {
         grid-template-columns: repeat(2, 1fr);
@@ -369,11 +341,6 @@ footer {
         padding: 30px 22px;
     }
 }
-
-
-/* =========================
-   Admin Dashboard
-========================= */
 
 .admin-container {
     min-height: 80vh;
