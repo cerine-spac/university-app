@@ -1,15 +1,12 @@
-// Get department code from URL
+
 const params = new URLSearchParams(window.location.search);
 const department = params.get("dept");
 
-// Get HTML elements
 const title = document.getElementById("department-title");
 const container = document.getElementById("announcements");
 
-// Display announcements from PostgreSQL through the Backend
 async function loadAnnouncements() {
 
-    // Check if a department was selected
     if (!department) {
         title.textContent = "Département introuvable";
         container.textContent = "Veuillez sélectionner un département valide.";
@@ -17,7 +14,7 @@ async function loadAnnouncements() {
     }
 
     try {
-        // Step 1: Get all departments from the database
+        
         const departmentsResponse = await fetch("/api/departments");
 
         if (!departmentsResponse.ok) {
@@ -26,7 +23,6 @@ async function loadAnnouncements() {
 
         const departments = await departmentsResponse.json();
 
-        // Step 2: Find the selected department
         const selectedDepartment = departments.find(
             dept => dept.code === department
         );
@@ -37,13 +33,10 @@ async function loadAnnouncements() {
             return;
         }
 
-        // Display department name
         title.textContent = selectedDepartment.name;
 
-        // Display loading message
         container.textContent = "Chargement des annonces...";
 
-        // Step 3: Get announcements from the Backend
         const response = await fetch(
             `/api/departments/${encodeURIComponent(department)}/announcements`
         );
@@ -54,16 +47,13 @@ async function loadAnnouncements() {
 
         const posts = await response.json();
 
-        // Clear the container
         container.textContent = "";
 
-        // Step 4: Check if announcements exist
         if (posts.length === 0) {
             container.textContent = "Aucune annonce pour le moment.";
             return;
         }
 
-        // Step 5: Display announcements
         posts.forEach(post => {
 
             const article = document.createElement("article");
@@ -101,5 +91,4 @@ async function loadAnnouncements() {
     }
 }
 
-// Run the function
 loadAnnouncements();
